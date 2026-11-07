@@ -125,7 +125,7 @@ for i in range(18):
                         nealarmyIDSet = alarmyIDSet + riadokList[0] + " "
                 if absolutneMaximumHodnota < float(riadokList[2]):
                     absolutneMaximumHodnota = float(riadokList[2])
-                    absolutneMaximumID = str(tabulka[meraniaIDzoznamIndexov.index(riadokList[0])])
+                    absolutneMaximumID = riadok#str(tabulka[meraniaIDzoznamIndexov.index(riadokList[0])])
             else:
                 chybneMerania += 1
         else:
@@ -159,3 +159,22 @@ print("Počet platných meraní: ", platneMerania)
 print("Počet chybných meraní: ", chybneMerania)
 print("Počet meraných senzorov: ", len(meraniaTabulka))
 print("Absolútne maximum: ", absolutneMaximumID)
+for i in range(len(meraniaTabulka)):#Výpis prvého a posledného merania + stúpa/klesá a rozdiel
+    if len(meraniaTabulka[i]) > 1:
+        if len(meraniaTabulka[i]) > 5:
+            klesaniostupaniofaskalapinoszajuslabopremenna = "BEZ ZMENY"
+            if meraniaTabulka[i][1] < meraniaTabulka[i][len(meraniaTabulka) - 2]:
+                klesaniostupaniofaskalapinoszajuslabopremenna = "STÚPA"
+            if meraniaTabulka[i][1] > meraniaTabulka[i][len(meraniaTabulka) - 2]:
+                klesaniostupaniofaskalapinoszajuslabopremenna = "KLESÁ"
+            rozdiel = float(meraniaTabulka[i][1]) - float(meraniaTabulka[i][len(meraniaTabulka) - 2])
+            print(f"{meraniaTabulka[i][0]}    Prvé meranie: {meraniaTabulka[i][1]}    Posledné meranie:    {meraniaTabulka[i][((len(meraniaTabulka)) - 2)]}    {klesaniostupaniofaskalapinoszajuslabopremenna}    Rozdiel: {rozdiel}")
+        else:
+            print(meraniaTabulka[i][0], "    NEDÁ SA URČIŤ")
+najvacsirozdiel = 0
+for i in range(len(meraniaTabulka)):#Najväčší rozdiel
+    if len(meraniaTabulka[i]) > 1:
+        if najvacsirozdiel < float(meraniaTabulka[i][-1]) - float(meraniaTabulka[i][-2]):
+            najvacsirozdiel = float(meraniaTabulka[i][-1]) - float(meraniaTabulka[i][-2])
+            senzorsnajvacsimrozdielom = meraniaTabulka[i][0]
+print("Senzor s najväčším rozdielom: ", senzorsnajvacsimrozdielom)
